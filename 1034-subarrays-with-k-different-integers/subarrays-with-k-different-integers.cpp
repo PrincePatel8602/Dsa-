@@ -1,32 +1,33 @@
 class Solution {
 public:
-    int fun(vector<int>&nums,int kp){
+    int fun(vector<int>&nums,int k){
         int n=nums.size();
-        unordered_map<int,int>mp;
-        int ans=0;
         int l=0;
-        for(int i=0;i<n;i++){
-            mp[nums[i]]++;
-            if(mp.size()>kp){
-                while(mp.size()>kp){
-                    mp[nums[l]]--;
-                    if(mp[nums[l]]==0){
-                        mp.erase(nums[l]);
-                        
-                        
-                    }
-                    
-                    l++;
-                    
+        int r=0;
+        int ans=0;
+        unordered_map<int,int>mp;
+        while(r<n){
+            mp[nums[r]]++;
+            if(mp.size()<=k){
+                r++;
+                ans+=(r-l);
+                
+            }else if(mp.size()>k){
+                while(mp.size()>k){
+                mp[nums[l]]--;
+                if(mp[nums[l]]==0){
+                    mp.erase(nums[l]);
                 }
+                l++;
+                }
+                
+                r++;
+                ans+=(r-l);
             }
-            ans+=(i-l+1);
-        
-            }
-            return ans;
+        }
+        return ans;
     }
     int subarraysWithKDistinct(vector<int>& nums, int k) {
         return fun(nums,k)-fun(nums,k-1);
-        
     }
 };
